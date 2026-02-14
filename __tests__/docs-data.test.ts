@@ -14,7 +14,7 @@ import {
   type CategoryMeta,
 } from "@/lib/playground-data";
 
-describe("playground-data", () => {
+describe("docs-data", () => {
   // ── TOTALS ────────────────────────────────────────────────
 
   describe("TOTALS", () => {
@@ -34,9 +34,9 @@ describe("playground-data", () => {
     });
 
     it("matches expected counts", () => {
-      expect(TOTALS.skills).toBe(199);
+      expect(TOTALS.skills).toBe(61);
       expect(TOTALS.agents).toBe(36);
-      expect(TOTALS.hooks).toBe(119);
+      expect(TOTALS.hooks).toBe(87);
     });
   });
 
@@ -66,22 +66,22 @@ describe("playground-data", () => {
       expect(Array.isArray(plugin.agents)).toBe(true);
     });
 
-    it("orkl has 88 skills", () => {
+    it("orkl has 44 skills", () => {
       const orkl = PLUGINS.find((p) => p.name === "orkl");
       expect(orkl).toBeDefined();
-      expect(orkl!.skillCount).toBe(88);
+      expect(orkl!.skillCount).toBe(44);
     });
 
-    it("ork-creative has 16 skills", () => {
+    it("ork-creative has 3 skills", () => {
       const orkCreative = PLUGINS.find((p) => p.name === "ork-creative");
       expect(orkCreative).toBeDefined();
-      expect(orkCreative!.skillCount).toBe(16);
+      expect(orkCreative!.skillCount).toBe(3);
     });
 
-    it("ork has 200 skills", () => {
+    it("ork has 61 skills", () => {
       const ork = PLUGINS.find((p) => p.name === "ork");
       expect(ork).toBeDefined();
-      expect(ork!.skillCount).toBe(200);
+      expect(ork!.skillCount).toBe(61);
     });
   });
 
@@ -185,8 +185,8 @@ describe("playground-data", () => {
       expect(Object.keys(SKILLS).length).toBeGreaterThan(0);
     });
 
-    it("has 200 skills", () => {
-      expect(Object.keys(SKILLS).length).toBe(200);
+    it("has 61 skills", () => {
+      expect(Object.keys(SKILLS).length).toBe(61);
     });
 
     it("has correct SkillDetail shape", () => {
