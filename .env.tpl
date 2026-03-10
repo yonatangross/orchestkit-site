@@ -6,4 +6,4 @@
 ANALYTICS_HMAC_SECRET=op://<vault>/<item>/Dev Auth/ANALYTICS_HMAC_SECRET
 
 # ── HQ API ──────────────────────────────────────────────────────
-HQ_API_URL=https://api.yonatangross.dev
+HQ_API_URL=https://api.example.com
