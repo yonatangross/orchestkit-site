@@ -11,7 +11,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const REPO = resolve(__dirname, "../../..");
+const REPO = resolve(__dirname, "..");
 const MANIFEST = resolve(__dirname, "../lab-manifest");
 
 type Page = { slug: string; source: string; html: string };
@@ -26,7 +26,7 @@ function pages(): Page[] {
 		// A pruned or gitignored source is served from its committed
 		// public/lab copy (lab-manifest.mjs readPage), so that copy is what
 		// gets checked. Both missing throws: an entry is never skipped.
-		const copy = join("docs/site/public/lab", `${slug}.html`);
+		const copy = join("public/lab", `${slug}.html`);
 		let path = source;
 		let html: string;
 		try {

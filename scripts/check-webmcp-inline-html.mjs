@@ -14,7 +14,7 @@
 // even though that text never runs as a registration. Those scripts are
 // skipped; only a script whose own body is the registration counts.
 //
-// Usage (after `next build`, from docs/site):
+// Usage (after `next build`, from the site root):
 //   node scripts/check-webmcp-inline-html.mjs [path/to/index.html]
 // Exit 0 when an inline script holds the call, 1 when none does, 2 when there
 // is no built HTML to check.

@@ -22,7 +22,7 @@ import { describe, expect, it } from "vitest";
 
 const SITE = join(__dirname, "..");
 // install-deps.sh works on the folder above itself (`cd "$(dirname ...)/.."`).
-// Run from docs/site/scripts it would back up and rewrite the live package.json,
+// Run from scripts/ it would back up and rewrite the live package.json,
 // so the suite runs copies placed in its own temp folder.
 const SCRIPTS = ["vercel-install.sh", "install-deps.sh"];
 
@@ -128,10 +128,10 @@ describe("vercel-install.sh on a 401 outside production", () => {
 });
 
 // The release PR #5414 failed Docs Site Build with every test green: a vitest
-// worker started while this suite's script rewrote the live docs/site
+// worker started while this suite's script rewrote the live site
 // package.json (ERR_INVALID_PACKAGE_CONFIG). install-deps.sh works on the
 // folder above itself, so the suite must run a copy of it, never the live one.
-describe("vercel-install.sh leaves the live docs/site manifest alone", () => {
+describe("vercel-install.sh leaves the live site manifest alone", () => {
 	const LIVE = ["package.json", "bun.lock"].map((name) => join(SITE, name));
 	const snapshot = (file: string) => ({
 		file,

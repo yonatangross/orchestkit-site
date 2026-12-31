@@ -159,7 +159,7 @@ describe("one release list", () => {
   });
 
   it("finds every source breaking section, including multiline changes, in the action filter", () => {
-    const source = readFileSync(resolve(__dirname, "../../../CHANGELOG.md"), "utf8");
+    const source = readFileSync(resolve(__dirname, "../ork-data/CHANGELOG.md"), "utf8");
     const versions = source.split(/^## /m).filter(block => /^### (?:⚠️?\s*)?breaking changes\b/im.test(block))
       .map(block => block.match(/^\[([^\]]+)\]/)![1]);
     expect(versions).toEqual(expect.arrayContaining([

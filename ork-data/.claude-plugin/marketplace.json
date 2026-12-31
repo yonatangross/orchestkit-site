@@ -1,0 +1,100 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "orchestkit",
+  "version": "13.0.0",
+  "description": "OrchestKit tools for development, review, testing and memory.",
+  "owner": {
+    "name": "Yonatan Gross",
+    "email": "yonaigross@gmail.com"
+  },
+  "metadata": {
+    "description": "AI-assisted development plugin with built-in best practices, security patterns, quality gates, and multi-agent orchestration for Claude Code.",
+    "pluginRoot": "./plugins"
+  },
+  "renames": {
+    "ork-extras": null,
+    "ork-lite": "ork"
+  },
+  "plugins": [
+    {
+      "name": "ork",
+      "version": "13.0.0",
+      "description": "Skills and agents for development, review, testing and memory. No hooks.",
+      "author": {
+        "name": "Yonatan Gross",
+        "email": "yonaigross@gmail.com"
+      },
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/yonatangross/orchestkit.git",
+        "path": "plugins/ork",
+        "ref": "v13.0.0"
+      }
+    },
+    {
+      "name": "ork-alpha",
+      "version": "13.0.0",
+      "description": "Prerelease channel for OrchestKit. Tracks main, so it carries alpha and beta builds ahead of the stable ork plugin. Install only if you want unreleased changes.",
+      "author": {
+        "name": "Yonatan Gross",
+        "email": "yonaigross@gmail.com"
+      },
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/yonatangross/orchestkit.git",
+        "path": "plugins/ork",
+        "ref": "main"
+      }
+    },
+    {
+      "name": "secrets-veil",
+      "description": "Mod (function hooks): masks secret values in tool results before the model reads them. Requires Claude Code 2.1.266+. On 2.1.266 to 2.1.286 set CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1; on 2.1.287+ Mods are public.",
+      "version": "0.0.12",
+      "author": {
+        "name": "Yonatan Gross",
+        "email": "yonaigross@gmail.com"
+      },
+      "category": "security",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/yonatangross/orchestkit.git",
+        "path": "mods/secrets-veil",
+        "ref": "main"
+      }
+    },
+    {
+      "name": "memory-lens",
+      "description": "Mod (function hooks): recalls the few memories related to each prompt you send (not notifications, peers, schedules or slash commands, and never on file tool calls); /memory-lens for stats, reload and show. Requires Claude Code 2.1.266+. On 2.1.266 to 2.1.286 set CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1; on 2.1.287+ Mods are public.",
+      "version": "0.1.1",
+      "author": {
+        "name": "Yonatan Gross",
+        "email": "yonaigross@gmail.com"
+      },
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/yonatangross/orchestkit.git",
+        "path": "mods/memory-lens",
+        "ref": "main"
+      }
+    },
+    {
+      "name": "prompt-enhancer",
+      "description": "Beta mod (function hooks, experimental): a band above the prompt rewrites your draft with the session haiku model into a short, stack-aware prompt (typo fixes, your real subagents, skills and MCP servers, one Done when line, no questions); you edit the rewrite, then Send or Undo. The catalog prefix is prompt-cached. Each Enhance click costs model usage on your account (1024 token cap). Requires Claude Code 2.1.300+.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Yonatan Gross",
+        "email": "yonaigross@gmail.com"
+      },
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/yonatangross/orchestkit.git",
+        "path": "mods/prompt-enhancer",
+        "ref": "main"
+      }
+    }
+  ]
+}

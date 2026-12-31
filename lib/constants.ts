@@ -1,8 +1,8 @@
 // Single source of truth for all site-wide values.
-// Version is read from the root manifest (manifests/ork.json).
+// Version is read from ork-data (scripts/sync-ork-data.mjs).
 // Counts are read from generated data (scripts/generate-docs-data.js).
 
-import orkManifest from "../../../manifests/ork.json";
+import orkManifest from "../ork-data/manifests/ork.json";
 import { TOTALS, MIN_CC_VERSION } from "./generated/shared-data";
 
 export const SITE = {
@@ -10,6 +10,8 @@ export const SITE = {
   version: orkManifest.version,
   domain: "https://orchestkit.dev",
   github: "https://github.com/yonatangross/orchestkit",
+  // Where this site's own pages live.
+  siteGithub: "https://github.com/yonatangross/orchestkit-site",
   // The GitHub account (org page) the repo lives under; a footer link gives a
   // one-hop path from any page to the org itself, not just the repo.
   githubOrg: "https://github.com/yonatangross",

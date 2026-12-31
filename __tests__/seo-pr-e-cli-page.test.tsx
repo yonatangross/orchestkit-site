@@ -26,7 +26,7 @@ describe("row 11: /cli page", () => {
 		const h1 = container.querySelectorAll("h1");
 		expect(h1).toHaveLength(1);
 		expect(h1[0].textContent).toMatch(/^OrchestKit CLI/);
-		const cliSrc = read("..", "..", "packages", "cli", "src", "cli-core.ts");
+		const cliSrc = read("ork-data", "packages", "cli", "src", "cli-core.ts");
 		const shown = [...(container.textContent ?? "").matchAll(/orchestkit (install|search|ask|read|mcp|doctor)\b/g)].map((m) => m[1]);
 		expect(new Set(shown).size).toBe(6);
 		for (const c of new Set(shown)) expect(cliSrc).toContain(`case "${c}"`);

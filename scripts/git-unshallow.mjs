@@ -11,7 +11,7 @@
 // a lastmod instead of claiming a false date.
 import { execFileSync, spawn } from "node:child_process";
 
-const PUBLIC_URL = "https://github.com/yonatangross/orchestkit.git";
+const PUBLIC_URL = "https://github.com/yonatangross/orchestkit-site.git";
 // Generous guess until successful fetches give us timings. Even two tries
 // with cleanup take under 9 minutes of the job's 25 minutes.
 const FETCH_TIMEOUT_MS = 240_000;

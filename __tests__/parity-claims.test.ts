@@ -9,7 +9,7 @@
 //      links the comment explains) to the package URLs llms.txt advertises, so
 //      the two cannot disagree without this test failing.
 //   2. A claim of sameness with no named check. The scan reads every comment in
-//      docs/site/{app,lib,components}, finds the trigger phrases, and requires
+//      {app,lib,components}, finds the trigger phrases, and requires
 //      the same comment to name its enforcement or say that nothing checks it.
 //      KNOWN_UNENFORCED is the backlog, one entry per claim. It only shrinks:
 //      fix the claim and delete its entry, never add one to land a change.
@@ -78,7 +78,7 @@ function findClaims(): Claim[] {
 	return claims;
 }
 
-describe("parity claims in docs/site comments", () => {
+describe("parity claims in site comments", () => {
 	const claims = findClaims();
 
 	it("finds claims to check (a scan that matches nothing proves nothing)", () => {

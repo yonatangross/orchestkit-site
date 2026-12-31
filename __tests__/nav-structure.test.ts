@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-// vitest runs with root = docs/site; cwd-relative resolution is stable across
+// vitest runs with root = the site root; cwd-relative resolution is stable across
 // direct invocation and the full suite (import.meta.url gets mangled by the
 // happy-dom transform in the latter).
 const content = (p: string) =>

@@ -6,10 +6,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const ROOT = join(process.cwd(), "../..");
+const ROOT = process.cwd();
 const FILES = execFileSync(
 	"git",
-	["ls-files", "-z", "README.md", "docs/site/app", "docs/site/components", "docs/site/content", "docs/site/lib", "src/skills", "src/agents"],
+	["ls-files", "-z", "app", "components", "content", "lib", "ork-data/src/skills"],
 	{ cwd: ROOT, encoding: "utf8" },
 )
 	.split("\0")

@@ -52,9 +52,9 @@ describe("take it to your agent: data", () => {
 		}
 	});
 
-	it("offers only skills that exist in this repository", () => {
+	it("offers only skills that exist in orchestkit", () => {
 		for (const skill of TAKE_SKILLS) {
-			const path = resolve(__dirname, "../../../src/skills", skill.id, "SKILL.md");
+			const path = resolve(__dirname, "../ork-data/src/skills", skill.id, "SKILL.md");
 			expect(existsSync(path), path).toBe(true);
 		}
 	});
@@ -87,7 +87,7 @@ describe("take it to your agent: data", () => {
 	});
 
 	it("knows which card skills the Codex pack ships", () => {
-		const pack = readdirSync(resolve(__dirname, "../../../plugins/ork-codex/skills"));
+		const pack = readdirSync(resolve(__dirname, "../ork-data/plugins/ork-codex/skills"));
 		const shipped = TAKE_SKILLS.filter((s) => pack.includes(`ork-${s.id}`)).map((s) => s.id);
 		expect([...CODEX_PACK_SKILLS].sort()).toEqual([...shipped].sort());
 		expect(takePrompt("verify", "codex")).toContain("Then invoke $ork-verify");

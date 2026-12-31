@@ -1,4 +1,4 @@
-// Run from docs/site after next build. Exercise the public rewrites and the
+// Run from the site root after next build. Exercise the public rewrites and the
 // production server, including the index, without following redirects.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";

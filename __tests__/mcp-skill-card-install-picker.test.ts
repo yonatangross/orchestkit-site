@@ -12,7 +12,7 @@ import { viewRoot } from "./helpers/mcp-view";
 vi.mock("@/lib/doc-markdown", () => ({ getDocMarkdown: async () => null }));
 vi.mock("@/lib/analytics-server", () => ({ reportServerEvents: () => {} }));
 
-const REPO = resolve(__dirname, "../../..");
+const REPO = resolve(__dirname, "../ork-data");
 const readJson = (rel: string) => JSON.parse(readFileSync(resolve(REPO, rel), "utf8"));
 
 async function rpc(method: string, params: Record<string, unknown> = {}) {

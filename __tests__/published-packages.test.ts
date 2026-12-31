@@ -19,7 +19,7 @@ import { describe, expect, it } from "vitest";
 import { DEVELOPER_RESOURCES } from "@/lib/developer-resources";
 
 const cliPkg = JSON.parse(
-	readFileSync(resolve(__dirname, "../../../packages/cli/package.json"), "utf8"),
+	readFileSync(resolve(__dirname, "../ork-data/packages/cli/package.json"), "utf8"),
 ) as { name: string; bin?: Record<string, string> };
 
 const publishedCliUrl = `https://www.npmjs.com/package/${cliPkg.name}`;

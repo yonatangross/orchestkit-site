@@ -1,0 +1,31 @@
+{
+  "name": "ork",
+  "version": "13.0.0",
+  "description": "35 skills and 30 agents for Claude Code. Review code, run tests and save handoffs on demand. No hooks.",
+  "author": {
+    "name": "Yonatan Gross",
+    "url": "https://github.com/yonatangross"
+  },
+  "homepage": "https://github.com/yonatangross/orchestkit",
+  "repository": "https://github.com/yonatangross/orchestkit",
+  "license": "MIT",
+  "keywords": [
+    "ai-development",
+    "code-quality",
+    "agents",
+    "skills",
+    "orchestration",
+    "claude-code",
+    "plugin"
+  ],
+  "skills": "all",
+  "agents": "all",
+  "workflows": [
+    "skills/assess/workflows/assess-fanout.js",
+    "skills/brainstorm/workflows/brainstorm-diverge.js",
+    "skills/cover/workflows/heal-loop.js",
+    "skills/review-pr/workflows/review-fanout.js",
+    "skills/review-pr/workflows/rule-check.js",
+    "skills/verify/workflows/verify-dispatch.js"
+  ]
+}

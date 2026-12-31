@@ -7,6 +7,9 @@
    Update by copying the new package file over it; never edit it here. */
 @import "./tokens/design-tokens-1.0.0.css";
 
+/* Copied skill files are data: no class name in them belongs in the CSS. */
+@source not "../ork-data";
+
 /*
  * Plum and gold: OrchestKit docs theme on the shared token package.
  * Dark: plum ground #221b22, gold primary #c8962f. Light: cream paper,

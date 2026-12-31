@@ -1,5 +1,5 @@
 // Rasterizes the site mark. public/brand/conductor-mark.svg is the only source:
-// run `node scripts/gen-brand-mark.mjs` from docs/site after editing it.
+// run `node scripts/gen-brand-mark.mjs` from the site root after editing it.
 // Writes favicon.svg (a byte copy), favicon.ico (32), apple-touch-icon.png (180),
 // icon-512.png and icon-512-light.png. Needs the Playwright Chromium.
 import { readFileSync, writeFileSync } from "node:fs";

@@ -2,7 +2,7 @@
 # Measure the numbers the "Built for AI agents, too" block prints, from a live origin,
 # so a date change is one command (components/agent-readiness-section.tsx).
 #
-#   bash docs/site/scripts/measure-agent-surfaces.sh [origin]
+#   bash scripts/measure-agent-surfaces.sh [origin]
 #
 # Prints one line per number and the date the block should say. The block's numbers
 # are: llms.txt lines, llms-full.txt lines, sitemap URLs, and how many of those sit

@@ -62,7 +62,7 @@ if grep -Eq '^error: GET https://npm\.pkg\.github\.com/download/@yonatan-hq/anal
     exit "$install_exit"
   fi
   echo "${GITHUB_ACTIONS:+::notice::}docs-install: bun install hit 401 on @yonatan-hq/analytics (exit $install_exit), swapping to the local stub"
-  "${BUN[@]}" pm pkg set 'dependencies.@yonatan-hq/analytics=file:../stubs/analytics-stub'
+  "${BUN[@]}" pm pkg set 'dependencies.@yonatan-hq/analytics=file:./stubs/analytics-stub'
   # Not frozen, and the lock is never deleted: Bun re-resolves the swapped entry
   # and keeps the other locked versions (measured 2026-12-11 on Bun 1.4.5: the
   # lock diff was that one entry and its workspace line; nothing re-checks it).

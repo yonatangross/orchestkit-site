@@ -1,20 +1,20 @@
 // The skill files the agent-skills discovery index links to, read from
-// src/skills at build time. app/agent-skill-files/[name]/[...path]/route.ts
+// ork-data/src/skills at build time. app/agent-skill-files/[name]/[...path]/route.ts
 // prerenders every file listed here (served at /.well-known/agent-skills/
 // <name>/<path> through a rewrite in next.config.mjs), so a deploy serves the
 // bytes of its own commit and nothing is copied into git.
 //
 // SKILL.md digests in lib/generated/skills-data.ts are computed from the same
-// src/skills files by scripts/generate-docs-data.js, and CI's drift gate keeps
-// that generated file in step with src/; enforced end to end by
+// src/skills files by orchestkit's scripts/generate-docs-data.js, and
+// scripts/sync-ork-data.mjs brings both from one commit; enforced end to end by
 // __tests__/agent-skills-digest.test.ts, which hashes what the route returns.
 
 import fs from "node:fs";
 import path from "node:path";
 import { SKILLS } from "@/lib/generated/skills-data";
 
-// docs/site is the working directory for next build, next dev and vitest.
-export const SKILLS_ROOT = path.resolve(process.cwd(), "..", "..", "src", "skills");
+// The site root is the working directory for next build, next dev and vitest.
+export const SKILLS_ROOT = path.resolve(process.cwd(), "ork-data", "src", "skills");
 
 const SKILL_NAME_RE = /^[a-z0-9][a-z0-9-]*$/;
 

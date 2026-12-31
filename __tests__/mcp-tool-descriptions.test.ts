@@ -79,16 +79,6 @@ describe("tool descriptions state facts only", () => {
 		}
 	});
 
-	it("the stdio server", () => {
-		const source = readFileSync(resolve(__dirname, "../../../src/mcp-server/src/tools/docs.ts"), "utf8");
-		const tools = [...source.matchAll(/mcpServer\.tool\(\s*'(\w+)',\s*'((?:[^'\\]|\\.)*)'/g)];
-		expect(tools.map((m) => m[1])).toEqual(["orchestkit_docs_search", "orchestkit_docs_get"]);
-		for (const [, name, text] of tools) expect(problems(text, name), name).toEqual([]);
-		const params = [...source.matchAll(/\.describe\(\s*(["'])((?:(?!\1).)*)\1/g)].map((m) => m[2]);
-		expect(params).toHaveLength(4);
-		for (const text of params) expect(problems(text, ""), text).toEqual([]);
-	});
-
 	it.each(["/api/mcp", "/api/v1/mcp", "/api/mcp/actions"] as const)(
 		"%s: the server instructions describe the tools and give no order",
 		async (route) => {

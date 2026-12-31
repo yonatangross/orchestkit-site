@@ -3,7 +3,7 @@
 // source of the Contributors section on /about.
 //
 // Run by hand when the list should be refreshed:
-//   node docs/site/scripts/snapshot-contributors.mjs
+//   node scripts/snapshot-contributors.mjs
 // It needs an authenticated `gh` CLI. It is NOT part of the build: a build-time
 // API call would fail without a token and hit the rate limit, so the page
 // renders a committed snapshot and prints the date it was taken.

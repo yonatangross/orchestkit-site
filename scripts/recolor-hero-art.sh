@@ -18,7 +18,7 @@
 #   assets/hero/conductor-blue-2688x1520.png   the dark original
 #   public/brand/hero-conductor-light.jpg      the light restyle, 1680x1448
 # Both crops frame the same scene at 1.517:1.
-# Needs ImageMagick 7. Run from docs/site: bash scripts/recolor-hero-art.sh
+# Needs ImageMagick 7. Run from the site root: bash scripts/recolor-hero-art.sh
 # Paths are written out on purpose: the estate's command guards refuse a
 # program or file list that comes from a shell expansion.
 set -euo pipefail

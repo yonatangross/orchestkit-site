@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Vercel's image installs with "Bun 1" when it sees a bun.lock, not a fixed
-# release. Install with the Bun that wrote docs/site/bun.lock and that CI pins
+# release. Install with the Bun that wrote bun.lock and that CI pins
 # (docs.yml Setup Bun). tests/ci/test-docs-site-bun-install.sh fails when the
 # two differ.
 #

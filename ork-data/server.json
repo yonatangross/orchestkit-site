@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.yonatangross/orchestkit",
+  "title": "OrchestKit Docs MCP",
+  "description": "Read-only OrchestKit docs MCP: search, Markdown fetch, skill card, install picker. No auth.",
+  "websiteUrl": "https://orchestkit.dev",
+  "repository": {
+    "url": "https://github.com/yonatangross/orchestkit",
+    "source": "github"
+  },
+  "version": "13.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://orchestkit.dev/api/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/yonatangross/orchestkit-docs-mcp",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

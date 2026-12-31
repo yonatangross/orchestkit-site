@@ -1,0 +1,326 @@
+#!/usr/bin/env node
+// Plugin install scopes, for /ork:doctor (#5955).
+// Read only: it reads plugin records and settings, and writes nothing.
+//
+// Which record Claude Code selects when one plugin is installed more than once
+// was measured on 2026-12-23, on a release newer than the newest one this repo
+// tracks (throwaway config dirs, session init event): the FIRST record in
+// installed_plugins.json that applies to the folder. It is not local over
+// project over user. That order only decides which settings file enables the
+// plugin, and which record `claude plugin update` picks when --scope is
+// omitted. A project or local record applies in its folder, and in git
+// subfolders and linked worktrees of it. Selected is not loaded: a plugin that
+// is off, or blocked by marketplace policy, does not load.
+//
+// OK is a claim that has to be proven. Every setting is read as a value or as
+// "could not tell", a level that cannot be read is never skipped over to reach
+// a lower one, and a case that is not simple prints "could not check".
+//
+// Usage:
+//   check-plugin-scopes.cjs [--config-dir DIR] [--project-dir DIR]
+//       [--managed-settings FILE]
+// Defaults: $CLAUDE_CONFIG_DIR or ~/.claude, the current folder, the system
+// managed-settings.json.
+//
+// Output is one line per finding: WARN, INFO, OK or UNOBSERVABLE. Only ids,
+// scopes, versions and on/off facts are printed, never a settings value.
+// Exit 0 nothing to fix. Exit 1 a warning. Exit 2 could not check (and no
+// warning), so a missing or broken file is never reported as clean.
+
+'use strict';
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+const args = process.argv.slice(2);
+const opts = {};
+for (let i = 0; i < args.length; i += 2) {
+  if (!['--config-dir', '--project-dir', '--managed-settings'].includes(args[i]) || !args[i + 1]) {
+    console.error('usage: check-plugin-scopes.cjs [--config-dir D] [--project-dir D] [--managed-settings F]');
+    process.exit(2);
+  }
+  opts[args[i].slice(2)] = args[i + 1];
+}
+
+const env = process.env;
+const configDir = path.resolve(opts['config-dir'] || env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'));
+const pluginsDir = env.CLAUDE_CODE_PLUGIN_CACHE_DIR || path.join(configDir, 'plugins');
+const projectDir = real(opts['project-dir'] || process.cwd());
+const managedFile = opts['managed-settings'] || (process.platform === 'darwin'
+  ? '/Library/Application Support/ClaudeCode/managed-settings.json'
+  : '/etc/claude-code/managed-settings.json');
+
+let warned = false;
+let unobserved = false;
+const say = (line) => console.log(line);
+const warn = (line) => { warned = true; say(`WARN ${line}`); };
+const cannot = (line) => { unobserved = true; say(`UNOBSERVABLE ${line}`); };
+
+// The native form also returns the letter case the file system holds.
+function real(p) {
+  try { return fs.realpathSync.native(p); } catch { return path.resolve(p); }
+}
+
+// 'dir', 'missing', or 'unknown' for anything else, a stat error included.
+function folder(p) {
+  if (!p) return 'unknown';
+  try { return fs.statSync(p).isDirectory() ? 'dir' : 'unknown'; }
+  catch (e) { return e.code === 'ENOENT' ? 'missing' : 'unknown'; }
+}
+
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+// {state: 'ok'|'missing'|'broken', data}. A parse error message can quote file
+// content, so it is dropped.
+function readJson(file) {
+  let text;
+  try {
+    text = fs.readFileSync(file, 'utf8');
+  } catch (e) {
+    return { state: e.code === 'ENOENT' ? 'missing' : 'broken' };
+  }
+  try {
+    const data = JSON.parse(text);
+    return isObject(data) ? { state: 'ok', data } : { state: 'broken' };
+  } catch {
+    return { state: 'broken' };
+  }
+}
+
+// The folders a project or local record may name and still apply here: this
+// folder, its git work tree root, and the main checkout of a linked worktree.
+function projectRoots(dir) {
+  const roots = { folders: new Set([dir]), top: dir, main: dir };
+  for (let d = dir; ; d = path.dirname(d)) {
+    const dot = path.join(d, '.git');
+    let stat = null;
+    try { stat = fs.statSync(dot); } catch { /* not a repo root */ }
+    if (stat) {
+      roots.top = d;
+      roots.main = d;
+      if (stat.isFile()) {
+        try {
+          const gitDir = path.resolve(d, fs.readFileSync(dot, 'utf8').replace(/^gitdir:\s*/, '').trim());
+          const common = path.resolve(gitDir, fs.readFileSync(path.join(gitDir, 'commondir'), 'utf8').trim());
+          if (path.basename(common) === '.git') roots.main = real(path.dirname(common));
+        } catch { /* a submodule has no commondir: its own root only */ }
+      }
+      roots.folders.add(roots.top).add(roots.main);
+      return roots;
+    }
+    if (path.dirname(d) === d) return roots;
+  }
+}
+
+const roots = projectRoots(projectDir);
+
+// Settings, lowest precedence first. A linked worktree has two local files:
+// per key the main checkout's wins, then the worktree's own (measured with the
+// record order above). Below the root of a git work tree, which project and
+// local files count differs by case (ordinary repo, linked worktree, home as
+// the repo). This check does not model that: there, a key in any project or
+// local file from the root down to this folder is in doubt. It never decides,
+// so it never gives an OK or names a cause.
+const inSubfolder = projectDir !== roots.top;
+const folders = [];
+for (let d = projectDir; ; d = path.dirname(d)) {
+  folders.unshift(d);
+  if (d === roots.top || path.dirname(d) === d) break;
+}
+const project = (root) => ['project', path.join(root, '.claude', 'settings.json'), inSubfolder];
+const local = (root) => ['local', path.join(root, '.claude', 'settings.local.json'), inSubfolder];
+const settings = [
+  ['user', path.join(configDir, 'settings.json')],
+  ...folders.map(project),
+  ...folders.map(local),
+  local(roots.main),
+  ['managed', managedFile],
+].map(([level, file, doubt = false]) => ({ level, file, doubt, ...readJson(file) }));
+// One file can be listed twice (no worktree, or home as the project).
+const layers = settings.filter((s, i) => settings.findIndex((o) => o.file === s.file) === i);
+
+// Files this check does not merge, so their level is unreadable to it.
+const mark = (level) => { for (const l of layers) if (l.level === level) l.state = 'broken'; };
+try {
+  if (fs.readdirSync(path.join(path.dirname(managedFile), 'managed-settings.d')).some((f) => f.endsWith('.json'))) mark('managed');
+} catch (e) { if (e.code !== 'ENOENT') mark('managed'); }
+
+const INVALID = Symbol('invalid');
+
+// The value that wins by settings precedence, as {value, level}; null when no
+// level sets it; {unknown: level} when a level that could decide is unreadable
+// or in doubt.
+// https://code.claude.com/docs/en/settings#settings-precedence
+function setting(pick) {
+  for (const layer of [...layers].reverse()) {
+    if (layer.state === 'missing') continue;
+    if (layer.state === 'broken') return { unknown: layer.level };
+    const value = pick(layer.data);
+    if (value === INVALID || (layer.doubt && value !== undefined)) return { unknown: layer.level };
+    if (value !== undefined) return { value, level: layer.level };
+  }
+  return null;
+}
+
+// data[key], or data[key][inner]: undefined when absent, INVALID when a parent
+// is not an object or the value fails the test.
+function read(data, keys, valid) {
+  let value = data;
+  for (const key of keys) {
+    if (!isObject(value)) return INVALID;
+    if (!Object.hasOwn(value, key)) return undefined;
+    value = value[key];
+  }
+  return valid(value) ? value : INVALID;
+}
+const isBool = (v) => typeof v === 'boolean';
+
+// 'on' | 'off' | 'absent' | 'unknown', with the deciding level. A marketplace
+// plugin with no entry at any level stays off.
+function enablement(id) {
+  const hit = setting((d) => read(d, ['enabledPlugins', id], isBool));
+  if (!hit) return { state: 'absent' };
+  if (hit.unknown) return { state: 'unknown', level: hit.unknown };
+  return { state: hit.value ? 'on' : 'off', level: hit.level };
+}
+
+// Ids and versions go into commands the reader may paste, so anything outside
+// this shape is not echoed.
+const NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$/;
+const SCOPES = ['user', 'project', 'local', 'managed'];
+const safeId = (id) => { const p = id.split('@'); return p.length === 2 && p.every((s) => NAME.test(s)); };
+const safeVersion = (v) => (typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9.+_-]{0,60}$/.test(v) ? v : 'unknown');
+// SemVer 2.0.0: build metadata does not order, a prerelease sorts before its
+// release. null when the string is not SemVer.
+const NUM = '(0|[1-9]\\d*)';
+const IDS = '[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*';
+const SEMVER = new RegExp(`^${NUM}\\.${NUM}\\.${NUM}(?:-(${IDS}))?(?:\\+${IDS})?$`);
+function semver(v) {
+  const m = SEMVER.exec(v);
+  if (!m) return null;
+  const pre = m[4] ? m[4].split('.') : [];
+  if (pre.some((p) => /^0\d+$/.test(p))) return null;
+  return { core: [Number(m[1]), Number(m[2]), Number(m[3])], pre };
+}
+function compare(a, b) {
+  for (let i = 0; i < 3; i++) if (a.core[i] !== b.core[i]) return a.core[i] - b.core[i];
+  if (!a.pre.length || !b.pre.length) return b.pre.length - a.pre.length;
+  for (let i = 0; i < Math.min(a.pre.length, b.pre.length); i++) {
+    const [x, y] = [a.pre[i], b.pre[i]];
+    if (x === y) continue;
+    const [nx, ny] = [/^\d+$/.test(x), /^\d+$/.test(y)];
+    if (nx && ny) return Number(x) - Number(y);
+    if (nx !== ny) return nx ? -1 : 1;
+    return x < y ? -1 : 1;
+  }
+  return a.pre.length - b.pre.length;
+}
+
+const installedFile = path.join(pluginsDir, 'installed_plugins.json');
+const installed = readJson(installedFile);
+
+// id -> records that apply in this folder, in file order.
+const applicable = new Map();
+// Version 2 is the only record layout this check knows.
+let recordsOk = installed.state === 'ok' && installed.data.version === 2 && isObject(installed.data.plugins);
+if (!recordsOk) {
+  cannot(`plugin records are ${installed.state === 'missing' ? 'missing' : 'not readable'}: ${installedFile}. Plugin scopes were not checked.`);
+} else {
+  let odd = 0;
+  let unclear = 0;
+  for (const [id, records] of Object.entries(installed.data.plugins)) {
+    if (!safeId(id) || !Array.isArray(records)) { odd++; continue; }
+    const here = [];
+    for (const r of records) {
+      if (!isObject(r) || !SCOPES.includes(r.scope)) { odd++; continue; }
+      if (r.scope === 'project' || r.scope === 'local') {
+        if (typeof r.projectPath !== 'string') { odd++; continue; }
+        const at = real(r.projectPath);
+        if (!roots.folders.has(at)) {
+          // A record for a folder between the repo root and here: not measured.
+          if (projectDir.startsWith(at + path.sep) && at.startsWith(roots.top + path.sep)) unclear++;
+          continue;
+        }
+      }
+      here.push({ scope: r.scope, version: safeVersion(r.version), installPath: typeof r.installPath === 'string' ? r.installPath : '' });
+    }
+    if (here.length) applicable.set(id, here);
+  }
+  if (unclear) {
+    recordsOk = false;
+    cannot(`${unclear} records name a parent of this folder inside the repo, and whether they apply here was not measured.`);
+  }
+  if (odd) {
+    recordsOk = false;
+    cannot(`${odd} entries in ${installedFile} have an unexpected shape and were skipped.`);
+  }
+}
+
+function checkScopes() {
+  if (installed.state !== 'ok' || installed.data.version !== 2 || !isObject(installed.data.plugins)) return;
+  // The copy this script runs from, when it runs from an installed plugin.
+  const ownRoot = real(path.join(__dirname, '..', '..', '..'));
+  let found = false;
+  for (const [id, records] of applicable) {
+    if (records.length < 2) continue;
+    found = true;
+    const list = records.map((r) => `${r.scope} ${r.version}`).join(', ');
+    const versions = new Set(records.map((r) => r.version));
+    if (versions.size === 1 && !versions.has('unknown')) {
+      say(`INFO plugin-scopes ${id}: installed ${records.length} times here (${list}), same version.`);
+      continue;
+    }
+
+    const first = records[0];
+    const enabled = enablement(id);
+    const running = records.find((r) => r.installPath && real(r.installPath) === ownRoot);
+    let selects;
+    if (enabled.state === 'off') {
+      selects = `no copy loads, the plugin is disabled by ${enabled.level} settings`;
+    } else if (enabled.state === 'absent') {
+      selects = 'no copy loads, no settings level enables the plugin';
+    } else if (enabled.state === 'unknown') {
+      selects = `could not check (the ${enabled.level} settings could not be resolved)`;
+    } else if (records.some((r) => r.scope === 'managed')) {
+      selects = 'could not check (a managed copy is present, and its order was not measured)';
+    } else if (folder(first.installPath) !== 'dir') {
+      selects = `could not check (the ${first.scope} copy's folder is missing from the cache, or is not a folder)`;
+    } else {
+      selects = `Claude Code selects ${first.version} (${first.scope}), the first matching record (measured). Marketplace policy or folder trust can still keep it from loading`;
+      if (running && running.version !== first.version) {
+        selects += `; this session runs ${running.version} (${running.scope})`;
+      }
+    }
+    warn(`plugin-scopes ${id}: installed here as ${list}. In this folder: ${selects}.`);
+
+    // The order is certain only when every version is SemVer and two that
+    // compare equal are the same string.
+    const parsed = records.map((r) => semver(r.version));
+    const certain = parsed.every(Boolean)
+      && parsed.every((a, i) => parsed.every((b, k) => compare(a, b) !== 0 || records[i].version === records[k].version));
+    const newest = certain ? [...parsed].sort(compare).pop() : null;
+    const targets = records.filter((r, i) => !certain || compare(parsed[i], newest) < 0);
+    const scopes = [...new Set(targets.map((r) => r.scope))];
+    const own = scopes.filter((s) => s !== 'managed');
+    if (own.length) {
+      say(`  ${certain ? 'Update the older copy' : 'The version order is not certain, so update each copy'} (run in this folder, then restart or /reload-plugins):`);
+      for (const s of own) say(`    claude plugin update ${id} --scope ${s}`);
+      say('  A copy you do not need can be removed with `claude plugin uninstall`.');
+    }
+    if (scopes.includes('managed')) say('  The managed copy is set by your administrator; ask them to update it.');
+  }
+  if (!found && recordsOk) say('OK plugin-scopes: no plugin has two install records that apply to this folder.');
+}
+
+const ORK = 'ork@orchestkit';
+
+// Both marketplace names install a plugin called ork.
+function checkSharedName() {
+  const on = [ORK, 'ork-alpha@orchestkit'].filter((id) => applicable.has(id) && ['on', 'unknown'].includes(enablement(id).state));
+  if (on.length > 1) warn('shared-name: ork and ork-alpha are both installed here, and both may be on. They share the /ork: commands. Keep only one enabled, choose it in /plugin.');
+}
+
+checkScopes();
+checkSharedName();
+process.exit(warned ? 1 : unobserved ? 2 : 0);

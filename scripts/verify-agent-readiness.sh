@@ -7,7 +7,7 @@
 # so this script is the post-deploy gate. Run it against a preview URL before
 # promoting, and against production after.
 #
-#   bash docs/site/scripts/verify-agent-readiness.sh [origin]
+#   bash scripts/verify-agent-readiness.sh [origin]
 #
 # Exits non-zero if any contract fails, so it can gate a deploy.
 set -uo pipefail

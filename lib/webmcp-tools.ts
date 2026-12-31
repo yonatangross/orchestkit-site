@@ -224,7 +224,7 @@ function registry(): Record<string, string> {
 }
 
 /** Log a failed registration without letting it escape. This runs from a
- * layout-level effect, and docs/site/app has no error.tsx, so a throwing
+ * layout-level effect, and app has no error.tsx, so a throwing
  * browser API would otherwise take the whole page to the Next error screen.
  * Per the spec, registerTool returns a Promise that REJECTS on a duplicate
  * name, an empty name or description, or an invalid inputSchema, so a

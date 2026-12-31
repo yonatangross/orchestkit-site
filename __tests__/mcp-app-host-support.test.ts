@@ -159,7 +159,7 @@ describe("host support view", () => {
 // view that connects on any reply, and its host answer left out hostInfo, which
 // the shipped view requires. Both made a broken demo look fine.
 describe("host support lab page", () => {
-	const REPO = resolve(__dirname, "../../..");
+	const REPO = resolve(__dirname, "..");
 	const manifest = JSON.parse(
 		readFileSync(resolve(__dirname, "../lab-manifest/mcp-app-host-support.json"), "utf8"),
 	) as { source: string };
@@ -168,11 +168,11 @@ describe("host support lab page", () => {
 	// exists: a branch playground source is pruned later, and lab-manifest then
 	// serves the committed copy alone.
 	const PAGES: Record<string, string> = {
-		"served copy": "docs/site/public/lab/mcp-app-host-support.html",
+		"served copy": "public/lab/mcp-app-host-support.html",
 		...(existsSync(resolve(REPO, manifest.source)) ? { source: manifest.source } : {}),
 	};
 	const REGENERATE =
-		"Rebuild the VIEWS entry of the registered page from HOST_SUPPORT_HTML and the tool result, then run `node scripts/lab-manifest.mjs --repo ../..` in docs/site to refresh the served copy.";
+		"Rebuild the VIEWS entry of the registered page from HOST_SUPPORT_HTML and the tool result, then run `node scripts/lab-manifest.mjs` to refresh the served copy.";
 	const page = (which: string) => readFileSync(resolve(REPO, PAGES[which]), "utf8");
 	type Embedded = { label: string; html: string; data: unknown };
 	const embedded = (html: string): Embedded[] => {

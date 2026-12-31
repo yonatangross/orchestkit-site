@@ -15,7 +15,7 @@
 // so it matched on the #4107 control build too. Measured 2026-09-28: control
 // build, layout chunk 0 literals (`i=e.modelContext`), lazy chunk 1583 still 1.
 //
-// Usage (after `next build`, from docs/site): node scripts/check-webmcp-bundle.mjs
+// Usage (after `next build`, from the site root): node scripts/check-webmcp-bundle.mjs
 // Exit 0 when the layout chunk holds the call, 1 when it does not, 2 when
 // there is no build to check.
 

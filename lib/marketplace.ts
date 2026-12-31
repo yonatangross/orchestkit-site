@@ -1,9 +1,8 @@
-// What the OrchestKit plugin marketplace lists, read from the repository's own
-// .claude-plugin/marketplace.json at build time, so the page for
+// What the OrchestKit plugin marketplace lists, read from the copy of
+// .claude-plugin/marketplace.json in ork-data at build time, so the page for
 // /claude-code-plugins-marketplace never carries a typed copy of a plugin list,
-// a version or a pin. Same repo-root read as scripts/lab-manifest.mjs
-// (`--repo ../..`) and the sitemap's git dates: the build runs with the
-// repository checked out, cwd is docs/site.
+// a version or a pin. scripts/sync-ork-data.mjs
+// brings the copy; cwd is the site root.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -27,7 +26,7 @@ const MARKETPLACE_PATH = [".claude-plugin", "marketplace.json"];
 
 /** The marketplace name (what follows the @ sign) and every entry it lists. */
 export function readMarketplace(
-	root: string = join(process.cwd(), "..", ".."),
+	root: string = join(process.cwd(), "ork-data"),
 ): { name: string; plugins: MarketplacePlugin[] } {
 	const raw = JSON.parse(readFileSync(join(root, ...MARKETPLACE_PATH), "utf8")) as {
 		name: string;
