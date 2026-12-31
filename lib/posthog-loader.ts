@@ -24,7 +24,7 @@
 //
 // Why this is local and not @yonatan-hq/analytics/posthog: that package is
 // private, so pull-request CI on this public repo installs a no-op stub in its
-// place (.github/workflows/docs.yml). Tests of a stub prove nothing, so the
+// place (.github/workflows/ci.yml). Tests of a stub prove nothing, so the
 // gate lives here, where CI and production run the same code. It keeps the
 // same contract as the package: key "cookie-consent", values accepted |
 // declined, same-tab event "cookie-consent-change".

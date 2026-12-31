@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Vercel's image installs with "Bun 1" when it sees a bun.lock, not a fixed
 # release. Install with the Bun that wrote bun.lock and that CI pins
-# (docs.yml Setup Bun). tests/ci/test-docs-site-bun-install.sh fails when the
+# (ci.yml). __tests__/bun-lock.test.ts fails when the
 # two differ.
 #
 # No `bun x bun@<pin>`: on the v12.0.0 release build (2026-12-13) it printed

@@ -6,7 +6,7 @@ PRs from other branches).
 
 ## How the swap happens
 
-`scripts/install-deps.sh` (used by `docs.yml`, Vercel and the
+`scripts/install-deps.sh` (used by `ci.yml`, Vercel and the
 mdx-compile test) runs `bun install --frozen-lockfile` in the site root. When
 the private GitHub Packages registry answers 401, it rewrites the
 `@yonatan-hq/analytics` dependency to `file:./stubs/analytics-stub`, installs
