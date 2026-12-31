@@ -11,7 +11,9 @@ describe("edit links", () => {
 	it.each([
 		["getting-started/installation.mdx", `${HERE}getting-started/installation.mdx`],
 		["skills/index.mdx", `${HERE}skills/index.mdx`],
+		["reference/index.mdx", `${HERE}reference/index.mdx`],
 		["reference/skills/index.mdx", GENERATOR],
+		["reference/agents/index.mdx", GENERATOR],
 		["skills/command-skills.mdx", GENERATOR],
 		["reference/skills/commit.mdx", `${ORK}skills/commit/SKILL.md`],
 		["reference/skills/brainstorm/index.mdx", `${ORK}skills/brainstorm/SKILL.md`],

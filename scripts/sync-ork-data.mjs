@@ -39,7 +39,9 @@ const MIRROR = [
 ];
 // Made by orchestkit's generators, at their place in the site.
 const GENERATED = [
-	"content/docs/reference",
+	"content/docs/reference/agents",
+	"content/docs/reference/meta.json",
+	"content/docs/reference/skills",
 	"content/docs/skills/by-category",
 	"content/docs/skills/command-skills.mdx",
 	"content/docs/skills/reference-skills.mdx",
@@ -48,6 +50,7 @@ const GENERATED = [
 ];
 // Made here: by this repository's own scripts, or by hand (the gallery).
 const OWN = new Set([
+	"lib/generated/docs-search-index.ts",
 	"lib/generated/lab-data.ts",
 	"lib/generated/mcp-app-sources.ts",
 	"lib/generated/mcp-ui-tokens.ts",
@@ -69,7 +72,8 @@ function files(spec) {
 	return list;
 }
 
-// This replaces whole folders: refuse to run over edits nobody committed.
+// This replaces whole folders: refuse to run over edits nobody committed
+// (files git ignores are not seen here and go too).
 const dirty = execFileSync(
 	"git",
 	["-C", SITE, "status", "--porcelain", "--", "ork-data", ...GENERATED],
@@ -99,7 +103,7 @@ for (const dir of ["ork-data", ...GENERATED.filter((d) => d.startsWith("content/
 }
 for (const name of fs.readdirSync(path.join(SITE, "lib/generated"))) {
 	const own = `lib/generated/${name}`;
-	if (!OWN.has(own)) fs.rmSync(path.join(SITE, own));
+	if (!OWN.has(own)) fs.rmSync(path.join(SITE, own), { recursive: true });
 }
 for (const [file, bytes] of contents) {
 	const to = path.join(SITE, file);

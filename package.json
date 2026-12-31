@@ -4,14 +4,14 @@
 	"private": true,
 	"scripts": {
 		"setup": "bash scripts/install-deps.sh",
-		"predev": "node scripts/lab-manifest.mjs && node scripts/gen-related-graph.mjs && node scripts/gen-search-suggest-index.mjs && node scripts/generate-mcp-ui-tokens.mjs",
+		"predev": "node scripts/lab-manifest.mjs && node scripts/gen-related-graph.mjs && node scripts/gen-search-suggest-index.mjs && node scripts/gen-docs-search-index.js && node scripts/generate-mcp-ui-tokens.mjs",
 		"dev": "next dev",
 		"gen:mcp-ui-tokens": "node scripts/generate-mcp-ui-tokens.mjs",
-		"prebuild": "node scripts/lab-manifest.mjs && node scripts/gen-related-graph.mjs && node scripts/gen-search-suggest-index.mjs && node scripts/generate-mcp-ui-tokens.mjs --check",
+		"prebuild": "node scripts/lab-manifest.mjs && node scripts/gen-related-graph.mjs && node scripts/gen-search-suggest-index.mjs && node scripts/gen-docs-search-index.js && node scripts/generate-mcp-ui-tokens.mjs --check",
 		"build": "node scripts/git-unshallow.mjs && next build --webpack",
 		"start": "next start",
 		"postinstall": "fumadocs-mdx",
-		"pretest": "node scripts/lab-manifest.mjs && node scripts/gen-related-graph.mjs && node scripts/gen-search-suggest-index.mjs",
+		"pretest": "node scripts/lab-manifest.mjs && node scripts/gen-related-graph.mjs && node scripts/gen-search-suggest-index.mjs && node scripts/gen-docs-search-index.js",
 		"test": "vitest run -c vitest.site.config.ts",
 		"test:watch": "vitest -c vitest.site.config.ts",
 		"test:e2e": "playwright test"

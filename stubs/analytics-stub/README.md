@@ -6,8 +6,8 @@ PRs from other branches).
 
 ## How the swap happens
 
-`docs/site/scripts/install-deps.sh` (used by `docs.yml`, Vercel and the
-mdx-compile test) runs `bun install --frozen-lockfile` in `docs/site/`. When
+`scripts/install-deps.sh` (used by `docs.yml`, Vercel and the
+mdx-compile test) runs `bun install --frozen-lockfile` in the site root. When
 the private GitHub Packages registry answers 401, it rewrites the
 `@yonatan-hq/analytics` dependency to `file:../stubs/analytics-stub`, installs
 against this local copy, and restores `package.json` and `bun.lock` on exit.
@@ -27,6 +27,6 @@ compiles with zero further changes.
 ## When to update
 
 Whenever the real `@yonatan-hq/analytics` package changes its exported
-signatures in a way the consumer (`docs/site/`) depends on, mirror the new
+signatures in a way the consumer (this site) depends on, mirror the new
 shape here. The stub never needs behavior — only types + valid empty
 implementations.

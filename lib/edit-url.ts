@@ -9,7 +9,7 @@ export function editUrl(pagePath: string): string {
 	if (skill && skill !== "index") return `${SITE.github}/edit/main/src/skills/${skill}/SKILL.md`;
 	const agent = /^reference\/agents\/([^/]+)\.mdx$/.exec(pagePath)?.[1];
 	if (agent && agent !== "index") return `${SITE.github}/edit/main/src/agents/${agent}.md`;
-	if (/^(?:reference\/|skills\/(?:by-category\/|command-skills\.mdx|reference-skills\.mdx))/.test(pagePath)) {
+	if (/^(?:reference\/(?:skills|agents)\/|skills\/(?:by-category\/|command-skills\.mdx|reference-skills\.mdx))/.test(pagePath)) {
 		return `${SITE.github}/edit/main/scripts/_build-docs-generate.py`;
 	}
 	return `${SITE.siteGithub}/edit/main/content/docs/${pagePath}`;
