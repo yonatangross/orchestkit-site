@@ -4,13 +4,15 @@ import { describe, expect, it } from "vitest";
 import { editUrl } from "@/lib/edit-url";
 
 const HERE = "https://github.com/yonatangross/orchestkit-site/edit/main/content/docs/";
+const GENERATOR = "https://github.com/yonatangross/orchestkit/edit/main/scripts/_build-docs-generate.py";
 const ORK = "https://github.com/yonatangross/orchestkit/edit/main/src/";
 
 describe("edit links", () => {
 	it.each([
 		["getting-started/installation.mdx", `${HERE}getting-started/installation.mdx`],
 		["skills/index.mdx", `${HERE}skills/index.mdx`],
-		["reference/skills/index.mdx", `${HERE}reference/skills/index.mdx`],
+		["reference/skills/index.mdx", GENERATOR],
+		["skills/command-skills.mdx", GENERATOR],
 		["reference/skills/commit.mdx", `${ORK}skills/commit/SKILL.md`],
 		["reference/skills/brainstorm/index.mdx", `${ORK}skills/brainstorm/SKILL.md`],
 		["reference/agents/security-auditor.mdx", `${ORK}agents/security-auditor.md`],

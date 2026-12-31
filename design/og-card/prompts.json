@@ -1,5 +1,5 @@
 {
-  "_brand": "Indigo Ledger (docs/site/app/global.css): dark indigo-slate #05070f to #0d1020, indigo #457cfd, violet terminus #9982f8, amber accent #ddb049 at marker scale only, ice #86bbcc for secondary glints. Font on the card is Geist, composited later.",
+  "_brand": "Indigo Ledger (app/global.css): dark indigo-slate #05070f to #0d1020, indigo #457cfd, violet terminus #9982f8, amber accent #ddb049 at marker scale only, ice #86bbcc for secondary glints. Font on the card is Geist, composited later.",
   "_shared": "Wide 16:9 editorial key art. Palette strictly: deep indigo-slate background (#05070f to #0d1020), luminous indigo #457cfd as the dominant light, violet #9982f8 as the gradient terminus, tiny amber #ddb049 highlights used sparingly as focal markers, faint ice-blue #86bbcc glints. The LEFT 45 percent of the frame is calm, dark, low-detail negative space (reserved for a headline added later). The BOTTOM 15 percent is dark and empty. All subject detail sits in the right 55 percent and the upper-middle band. Absolutely no text, no letters, no numbers, no logos, no UI labels, no watermarks anywhere in the image. Premium, restrained, cinematic lighting, subtle film grain, not stock, not cartoon, not neon cyberpunk clutter.",
   "A": {
     "concept": "Orchestra conductor",

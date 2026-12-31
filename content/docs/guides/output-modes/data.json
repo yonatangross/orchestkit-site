@@ -1,8 +1,8 @@
 {
   "serves": "ork-output-modes-2026-10-06",
   "page": "/docs/guides/output-modes",
-  "source": "docs/site/content/docs/guides/output-modes/index.mdx",
-  "approved_mockup": "docs/site/content/docs/guides/output-modes/approved-design/mockup.txt",
+  "source": "content/docs/guides/output-modes/index.mdx",
+  "approved_mockup": "content/docs/guides/output-modes/approved-design/mockup.txt",
   "approved": "2026-10-06, operator via conductor124: Approve, build it",
   "rail": "Fumadocs table of contents (inline end); operator-approved exception to visual-style rule 7 for the docs site",
   "sections": [

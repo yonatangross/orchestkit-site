@@ -4,12 +4,12 @@ Every playground published to the Lab (`/docs/showcase/lab`, served from
 `/lab/<slug>.html`) is declared by exactly one file in this directory:
 
 ```
-docs/site/lab-manifest/<slug>.json
+lab-manifest/<slug>.json
 ```
 
 The file name is the slug. One entry per file, one file per PR. Two PRs that
 each add a playground touch two different files and cannot conflict here.
-This replaced the single `docs/site/lab-manifest.json` on 2026-09-11 (#4049),
+This replaced the single `lab-manifest.json` on 2026-09-11 (#4049),
 after five rebase conflicts on that one file in a single lane, each of which
 invited a `--theirs` that silently dropped an entry while the count still
 looked right.
@@ -45,10 +45,10 @@ instead of silently publishing an untagged entry.
 
 1. Commit the page under `docs/<branch-slug>/` (branch `fix/123-x` is
    `docs/fix--123-x/`).
-2. Add `docs/site/lab-manifest/<slug>.json` pointing at it.
-3. Run `npm run build` (or any docs/site npm build/dev/test script). It
-   regenerates `docs/site/lib/generated/lab-data.ts` (not committed, #4185)
-   and copies the page to `docs/site/public/lab/<slug>.html`. Commit the
+2. Add `lab-manifest/<slug>.json` pointing at it.
+3. Run `npm run build` (or `npm run dev`, `npm test`). It
+   regenerates `lib/generated/lab-data.ts` (not committed, #4185)
+   and copies the page to `public/lab/<slug>.html`. Commit the
    fragment and the `public/lab/` copy.
 4. Link the page in the PR body at the head commit sha:
    `https://github.com/<owner>/<repo>/blob/<head-sha>/docs/<branch-slug>/<name>.html`.
@@ -60,12 +60,12 @@ Removing a playground is the reverse: delete the fragment, run
 
 ## Generated outputs
 
-`docs/site/lib/generated/lab-data.ts` and `docs/site/public/lab/` are a pure
+`lib/generated/lab-data.ts` and `public/lab/` are a pure
 function of the fragments plus the page bytes. `npm run build` regenerates
 them; the `public/lab/` copies are committed and CI diffs them for drift on
 every PR head, while `lab-data.ts` is gitignored (#4185) and rebuilt by
-docs/site's prebuild/predev/pretest steps and the root build, so a rebase
-cannot conflict on it. `node docs/site/scripts/lab-manifest.mjs --check` runs
+the prebuild/predev/pretest steps, so a rebase
+cannot conflict on it. `node scripts/lab-manifest.mjs --check` runs
 the set check on top: the aggregate exists (an absent file fails, it is never
 treated as empty), every fragment is in `lab-data.ts` and in `public/lab/`,
 nothing is in either without a fragment, and the legacy single file has not
@@ -83,6 +83,6 @@ build writes the complete aggregate from the merged fragments. There is
 nothing to hand-resolve. If `--check` reports the aggregate absent or stale,
 run the generator; never edit it by hand.
 
-A branch opened before 2026-09-11 that still edits `docs/site/lab-manifest.json`
+A branch opened before 2026-09-11 that still edits `lab-manifest.json`
 fails the build with a message naming this directory. Move its entry into a
 fragment here and delete the legacy file.

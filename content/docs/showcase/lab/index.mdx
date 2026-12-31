@@ -19,8 +19,8 @@ the numbers, issues, and decisions in them are real.
 
 ## How these get here
 
-Every entry is allowlisted in `docs/site/lab-manifest.json` and published by
-`generate-lab-data.mjs`, which copies the HTML into the site and emits the gallery
+Every entry has its own file in `lab-manifest/` and is published by
+`scripts/lab-manifest.mjs`, which copies the HTML into the site and emits the gallery
 manifest. Playgrounds churn weekly in the repo (old ones are auto-pruned); only
 allowlisted entries surface here, so the gallery never breaks when the working set rots.
 

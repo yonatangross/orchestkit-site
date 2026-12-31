@@ -15,7 +15,7 @@ import brand  # noqa: E402
 
 
 def test_skill_count_matches_skill_dirs():
-    expected = len(glob.glob(os.path.join(brand.ROOT, "src", "skills", "*", "SKILL.md")))
+    expected = len(glob.glob(os.path.join(brand.ROOT, "ork-data", "src", "skills", "*", "SKILL.md")))
     assert expected > 0
     assert brand.skill_count() == expected
 
@@ -30,7 +30,6 @@ def test_totals_agree_with_direct_counts():
     t = brand.totals()
     assert t["skills"] == brand.skill_count()
     assert t["agents"] == brand.agent_count()
-    assert t["hooks"] > 0
 
 
 def test_totals_refuse_stale_generated_file(monkeypatch):
@@ -50,7 +49,7 @@ def test_plate_index_orders_numerically():
 
 
 def test_every_host_has_a_mark_source():
-    marks = open(os.path.join(brand.ROOT, "docs", "site", "components", "host-marks.tsx")).read()
+    marks = open(os.path.join(brand.ROOT, "components", "host-marks.tsx")).read()
     for host, _ in brand.HOSTS:
         vendored = os.path.exists(os.path.join(brand.HERE, "marks", f"{host}.svg"))
         assert vendored or f"\t{host}: '" in marks, host
@@ -69,7 +68,7 @@ def test_tagline_refuses_a_list_that_does_not_lead_with_claude(monkeypatch):
 
 
 def test_stat_words_match_the_home_page_stats_row():
-    home = open(os.path.join(brand.ROOT, "docs", "site", "app", "(home)", "page.tsx")).read()
+    home = open(os.path.join(brand.ROOT, "app", "(home)", "page.tsx")).read()
     for key, word in brand.STAT_WORDS.items():
         assert f"{{COUNTS.{key}}} {word}" in home, word
 

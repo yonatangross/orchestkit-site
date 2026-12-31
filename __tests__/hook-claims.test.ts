@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 const ROOT = process.cwd();
 const FILES = execFileSync(
 	"git",
-	["ls-files", "-z", "app", "components", "content", "lib", "ork-data/src/skills"],
+	["ls-files", "-z", "app", "components", "content", "lib", "ork-data/src/skills", "ork-data/src/agents"],
 	{ cwd: ROOT, encoding: "utf8" },
 )
 	.split("\0")

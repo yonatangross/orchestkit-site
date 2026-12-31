@@ -1,4 +1,4 @@
-// Rasterize the site's own host marks (docs/site/components/host-marks.tsx) to
+// Rasterize the site's own host marks (components/host-marks.tsx) to
 // PNGs for compose.py. Reads the component source so the card and the site
 // never drift. Usage: node design/og-card/host_icons.mjs claude cursor codex muse opencode pi agy devin
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
@@ -8,25 +8,10 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
-// sharp ships with the docs site; fall back to the primary checkout when this
-// worktree has no node_modules of its own.
-const candidates = [
-  join(root, "docs/site/package.json"),
-  join(root, "../../docs/site/package.json"),
-];
-let sharp;
-const misses = [];
-for (const c of candidates) {
-  try {
-    sharp = createRequire(c)("sharp");
-    break;
-  } catch (err) {
-    misses.push(`${c}: ${err.code ?? err.message}`);
-  }
-}
-if (!sharp) throw new Error(`sharp not found. In docs/site, unlink node_modules if it is a symlink, then run ORK_DOCS_LOCAL=1 npm run setup.\n${misses.join("\n")}`);
+// sharp comes with next. Not found: run ORK_DOCS_LOCAL=1 npm run setup.
+const sharp = createRequire(join(root, "package.json"))("sharp");
 
-const src = readFileSync(join(root, "docs/site/components/host-marks.tsx"), "utf8");
+const src = readFileSync(join(root, "components/host-marks.tsx"), "utf8");
 const FG = "#e5e8f0";
 const SIZE = 128;
 

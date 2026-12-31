@@ -13,7 +13,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 W, H = 1200, 630
 SAFE_BOTTOM = H - 95  # X title bar covers everything below this line
 
-# Indigo Ledger tokens (docs/site/app/global.css, .dark), converted from OKLCH.
+# Indigo Ledger tokens (app/global.css, .dark), converted from OKLCH.
 BG = (5, 7, 15)
 FG = (229, 232, 240)
 MUTED = (175, 180, 193)
@@ -22,7 +22,7 @@ INDIGO = (69, 124, 253)
 VIOLET = (153, 130, 248)
 
 # Every host the docs ship an install path for, in card order. Marks come from
-# docs/site/components/host-marks.tsx or marks/ (see marks/SOURCES.md).
+# components/host-marks.tsx or marks/ (see marks/SOURCES.md).
 HOSTS = [
     ("claude", "Claude"),
     ("cursor", "Cursor"),
@@ -45,33 +45,31 @@ def tagline() -> str:
 
 
 # Words beside the counts, matching the home page stats row (app/(home)/page.tsx).
-STAT_WORDS = {"skills": "skills", "agents": "agents", "hooks": "hooks"}
+STAT_WORDS = {"skills": "skills", "agents": "agents"}
 
 
 def skill_count() -> int:
-    """Number of skills in the repo, counted from src/skills/*/SKILL.md."""
-    n = len(glob.glob(os.path.join(ROOT, "src", "skills", "*", "SKILL.md")))
+    """Number of skills of ork, counted from ork-data/src/skills/*/SKILL.md."""
+    n = len(glob.glob(os.path.join(ROOT, "ork-data", "src", "skills", "*", "SKILL.md")))
     if n == 0:
-        sys.exit("no src/skills/*/SKILL.md found; refusing to print a zero")
+        sys.exit("no ork-data/src/skills/*/SKILL.md found; refusing to print a zero")
     return n
 
 
 def agent_count() -> int:
-    """Number of agents in the repo, counting src/agents/*.md the way
-    scripts/generate-docs-data.js does (README/INDEX/CONTRIBUTING excluded)."""
+    """Number of agents of ork, counting ork-data/src/agents/*.md the way
+    orchestkit's scripts/generate-docs-data.js does (README/INDEX/CONTRIBUTING excluded)."""
     skip = {"README.md", "INDEX.md", "CONTRIBUTING.md"}
-    agents = os.path.join(ROOT, "src", "agents")
+    agents = os.path.join(ROOT, "ork-data", "src", "agents")
     return len([f for f in os.listdir(agents) if f.endswith(".md") and f not in skip])
 
 
 def totals() -> dict[str, int]:
-    """Skill, agent and hook counts exactly as the site shows them.
+    """Skill and agent counts exactly as the site shows them.
 
-    Hooks are counted by scripts/generate-docs-data.js (global + agent-scoped +
-    skill-scoped), so read its output rather than re-deriving it. Skills and
-    agents are re-counted here; a mismatch means the generated file is stale.
+    Both are re-counted here; a mismatch means the generated file is stale.
     """
-    gen = os.path.join(ROOT, "docs", "site", "lib", "generated", "shared-data.ts")
+    gen = os.path.join(ROOT, "lib", "generated", "shared-data.ts")
     with open(gen) as f:
         src = f.read()
     block = re.search(r"TOTALS: Totals = \{(.*?)\}", src, re.S)
@@ -81,8 +79,8 @@ def totals() -> dict[str, int]:
     direct = {"skills": skill_count(), "agents": agent_count()}
     for k, v in direct.items():
         if got.get(k) != v:
-            sys.exit(f"{gen} says {k}={got.get(k)} but the repo has {v}; run npm run build")
-    return {"skills": got["skills"], "agents": got["agents"], "hooks": got["hooks"]}
+            sys.exit(f"{gen} says {k}={got.get(k)} but the repo has {v}; run scripts/sync-ork-data.mjs")
+    return {"skills": got["skills"], "agents": got["agents"]}
 
 
 def font(name: str, size: int) -> ImageFont.FreeTypeFont:

@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import brand  # noqa: E402
 import card  # noqa: E402
 
-COUNTS = {"skills": 107, "agents": 36, "hooks": 171}
+COUNTS = {"skills": 107, "agents": 36}
 
 
 def test_card_is_1200x630():
@@ -44,7 +44,7 @@ def test_site_layout_carries_the_stat_words_and_one_number_colour(tmp_path, monk
     monkeypatch.setattr(card, "SITE_ASSETS", str(tmp_path))
     card.write_site_assets(Image.new("RGB", (2048, 1152), brand.BG))
     layout = json.loads((tmp_path / "card-layout.json").read_text())
-    assert layout["words"] == ["skills", "agents", "hooks"]
+    assert layout["words"] == ["skills", "agents"]
     assert set(layout["colors"]) == {"number", "word", "divider"}
     row = layout["statRow"]
     assert row["y"] + row["height"] < brand.SAFE_BOTTOM

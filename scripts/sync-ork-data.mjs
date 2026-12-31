@@ -34,6 +34,7 @@ const MIRROR = [
 	"plugins/ork-codex/skills",
 	"release-notes",
 	"server.json",
+	"src/agents",
 	"src/skills",
 ];
 // Made by orchestkit's generators, at their place in the site.
@@ -43,10 +44,14 @@ const GENERATED = [
 	"content/docs/skills/command-skills.mdx",
 	"content/docs/skills/reference-skills.mdx",
 	"lib/generated",
+	"lib/playground-data.ts",
 ];
-// Made here, by this repository's own scripts.
+// Made here: by this repository's own scripts, or by hand (the gallery).
 const OWN = new Set([
+	"lib/generated/lab-data.ts",
+	"lib/generated/mcp-app-sources.ts",
 	"lib/generated/mcp-ui-tokens.ts",
+	"lib/generated/pipeline-gallery-data.ts",
 	"lib/generated/related-graph.ts",
 	"lib/generated/search-suggest-index.ts",
 ]);
@@ -62,6 +67,17 @@ function files(spec) {
 	});
 	if (!list.length) throw new Error(`${spec} is not in ${commit}`);
 	return list;
+}
+
+// This replaces whole folders: refuse to run over edits nobody committed.
+const dirty = execFileSync(
+	"git",
+	["-C", SITE, "status", "--porcelain", "--", "ork-data", ...GENERATED],
+	{ encoding: "utf8" },
+);
+if (dirty) {
+	console.error(`sync-ork-data: commit or undo these first, nothing was changed:\n${dirty}`);
+	process.exit(1);
 }
 
 // Read everything before the first write: a missing path leaves the site as it was.
@@ -80,6 +96,10 @@ const { version } = JSON.parse(git("show", `${commit}:manifests/ork.json`).toStr
 
 for (const dir of ["ork-data", ...GENERATED.filter((d) => d.startsWith("content/"))]) {
 	fs.rmSync(path.join(SITE, dir), { recursive: true, force: true });
+}
+for (const name of fs.readdirSync(path.join(SITE, "lib/generated"))) {
+	const own = `lib/generated/${name}`;
+	if (!OWN.has(own)) fs.rmSync(path.join(SITE, own));
 }
 for (const [file, bytes] of contents) {
 	const to = path.join(SITE, file);

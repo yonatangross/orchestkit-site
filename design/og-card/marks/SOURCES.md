@@ -1,4 +1,4 @@
-# Host marks not yet in docs/site/components/host-marks.tsx
+# Host marks not yet in components/host-marks.tsx
 
 The site draws these four hosts as generic glyphs (A, D, pi, a terminal box).
 These are the products' real marks, vendored for the link card. Trademarks

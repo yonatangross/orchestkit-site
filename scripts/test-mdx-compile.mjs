@@ -24,10 +24,8 @@ import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-// This script lives in scripts/ — the docs site root is one level up,
-// the project root is three levels up.
+// This script lives in scripts/ — the docs site root is one level up.
 const DOCS_SITE_ROOT = join(__dirname, '..');
-const PROJECT_ROOT = join(__dirname, '..', '..', '..');
 const DEFAULT_ROOT = join(DOCS_SITE_ROOT, 'content/docs');
 
 // ANSI colors — only when stdout is a TTY
@@ -107,7 +105,7 @@ async function main() {
   const failures = [];
   let okCount = 0;
   for (const file of targets) {
-    const rel = relative(PROJECT_ROOT, file);
+    const rel = relative(DOCS_SITE_ROOT, file);
     const result = await compileOne(compile, remarkGfm, file);
     if (result.ok) {
       okCount++;

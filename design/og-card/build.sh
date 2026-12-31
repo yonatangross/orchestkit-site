@@ -6,7 +6,7 @@
 # the art plate is already in art/. To regenerate the art itself (paid, capped),
 # run gen.sh A first.
 #   1. rasterize the eight host marks (host-marks.tsx + marks/)
-#   2. write docs/site/assets/og/ (background, layout, fonts) for opengraph-image.tsx
+#   2. write assets/og/ (background, layout, fonts) for opengraph-image.tsx
 #   3. write out/og-card.png, a full preview with today's counts
 set -euo pipefail
 cd "$(dirname "$0")"

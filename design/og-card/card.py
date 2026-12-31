@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the OrchestKit link card (1200x630): conductor art, frosted panel with
 wordmark, the tagline (brand.tagline, derived from the host list), the skills /
-agents / hooks counts (brand.totals, read from the repo) and a "Works with" row
+agents counts (brand.totals, read from the repo) and a "Works with" row
 of the eight host marks.
 
 Renders at 2x and downsamples. Marks are sized by ink weight so blocky marks
@@ -9,7 +9,7 @@ Renders at 2x and downsamples. Marks are sized by ink weight so blocky marks
 in the bottom 95 px, where X lays its title bar.
 
 Usage: card.py [--art PATH] [--out PATH]
-       card.py --site    background + layout for docs/site/app/opengraph-image.tsx
+       card.py --site    background + layout for app/opengraph-image.tsx
 """
 
 import argparse
@@ -83,12 +83,12 @@ def backdrop(art: Image.Image) -> Image.Image:
 
 def draw_stats(img: Image.Image, d: ImageDraw.ImageDraw, box: dict[str, int], counts: dict[str, int]) -> None:
     """Number and word share a baseline so the word survives feed size.
-    docs/site/app/opengraph-image.tsx draws the same row live from TOTALS."""
+    app/opengraph-image.tsx draws the same row live from TOTALS."""
     x, y, inner_w, stat_h = box["x"], box["y"], box["width"], box["height"]
     fnum, fword = fnt("Geist-Bold.ttf", 44), fnt("Geist-Medium.ttf", 24)
-    stats = [(counts[k], b.STAT_WORDS[k]) for k in ("skills", "agents", "hooks")]
+    stats = [(counts[k], b.STAT_WORDS[k]) for k in ("skills", "agents")]
     widths = [d.textlength(str(n), font=fnum) + 8 * S + d.textlength(w, font=fword) for n, w in stats]
-    gap = (inner_w - sum(widths)) / 2
+    gap = inner_w - sum(widths)
     base_y, sx = y + 40 * S, x
     for i, ((n, word), w) in enumerate(zip(stats, widths)):
         d.text((sx, base_y), str(n), font=fnum, fill=b.FG, anchor="ls")
@@ -154,7 +154,7 @@ def render(art: Image.Image, counts: dict[str, int] | None) -> Image.Image:
     return img.convert("RGB").resize((b.W, b.H), Image.Resampling.LANCZOS)
 
 
-SITE_ASSETS = os.path.join(b.ROOT, "docs", "site", "assets", "og")
+SITE_ASSETS = os.path.join(b.ROOT, "assets", "og")
 
 
 def hexcolor(rgb: tuple[int, int, int]) -> str:
@@ -164,7 +164,7 @@ def hexcolor(rgb: tuple[int, int, int]) -> str:
 
 def write_site_assets(art: Image.Image) -> None:
     """Card background without the stat row, plus where and how to draw that row.
-    docs/site/app/opengraph-image.tsx reads both at build time."""
+    app/opengraph-image.tsx reads both at build time."""
     os.makedirs(SITE_ASSETS, exist_ok=True)
     for name in ("Geist-Bold.ttf", "Geist-Medium.ttf"):  # Satori needs ttf, not woff2
         shutil.copyfile(os.path.join(b.HERE, "fonts", name), os.path.join(SITE_ASSETS, name))
@@ -179,7 +179,7 @@ def write_site_assets(art: Image.Image) -> None:
         "wordSize": 24,
         "wordGap": 8,
         "baseline": 40,
-        "words": [b.STAT_WORDS[k] for k in ("skills", "agents", "hooks")],
+        "words": [b.STAT_WORDS[k] for k in ("skills", "agents")],
         "colors": {
             "number": hexcolor(b.FG),
             "word": hexcolor(b.MUTED),
@@ -197,7 +197,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--art", default=None, help="art plate; default is the newest art/A-<n>.png")
     ap.add_argument("--out", default=os.path.join(b.HERE, "out", "og-card.png"))
-    ap.add_argument("--site", action="store_true", help="write docs/site/assets/og/ for opengraph-image.tsx")
+    ap.add_argument("--site", action="store_true", help="write assets/og/ for opengraph-image.tsx")
     a = ap.parse_args()
     art = Image.open(a.art or b.newest_plate("A"))
     if a.site:
