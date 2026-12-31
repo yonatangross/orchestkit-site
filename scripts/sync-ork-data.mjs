@@ -32,6 +32,7 @@ const MIRROR = [
 	"packages/cli/src/cli-core.ts",
 	"packages/cli/src/hosts.ts",
 	"plugins/ork-codex/skills",
+	"release-notes",
 	"server.json",
 	"src/skills",
 ];

@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { siteRedirects } from "../lib/site-redirects.mjs";
 
 const SITE = path.resolve(__dirname, "..");
-const ROOT = path.resolve(SITE, "../..");
+const ROOT = path.resolve(SITE, "ork-data");
 
 describe("skill trim regressions", () => {
 	it("the Implement references URL is a real page, not a redirect that shadows it", () => {

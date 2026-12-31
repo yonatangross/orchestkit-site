@@ -24,7 +24,7 @@ import { describe, expect, it } from "vitest";
 import { TAKE_SKILLS } from "@/lib/agent-take";
 
 const SITE = path.resolve(__dirname, "..");
-const REPO = path.resolve(SITE, "..", "..");
+const REPO = path.resolve(SITE, "ork-data");
 const SKILLS = path.join(REPO, "src", "skills");
 const SCAN_DIRS = ["lib", "components"];
 const SKIP_DIRS = new Set(["generated", "node_modules", "__tests__"]);

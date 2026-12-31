@@ -1,5 +1,4 @@
-// The playground docs/fix--privacy-preexisting-leaks-main/anonymous-error-text.html runs a copy of the shipped
-// the shipped anonymous report functions in the browser. This test fails when the copy in the page and the source diverge, and checks the
+// The Lab page public/lab/anonymous-error-text.html runs a copy of the shipped anonymous report functions in the browser. This test fails when the copy in the page and the source diverge, and checks the
 // copy's answers against the function the site ships: a page that shows what the function does must run the function.
 
 import fs from "node:fs";
@@ -8,8 +7,7 @@ import { describe, expect, it } from "vitest";
 import { anonymousErrorType, anonymousMessageHash, anonymousStack } from "@/lib/analytics-consent-gate";
 
 const SITE = path.resolve(__dirname, "..");
-const PAGE = path.resolve(SITE, "../fix--privacy-preexisting-leaks-main/anonymous-error-text.html");
-const PUBLIC_PAGE = path.resolve(SITE, "public/lab/anonymous-error-text.html");
+const PAGE = path.resolve(SITE, "public/lab/anonymous-error-text.html");
 
 async function embeddedCode(file: string): Promise<string> {
 	const html = fs.readFileSync(file, "utf8");
@@ -27,10 +25,6 @@ async function expectedCode(): Promise<string> {
 describe("the playground runs the shipped function", () => {
 	it("the page's embedded copy is the source, transpiled", async () => {
 		expect(await embeddedCode(PAGE)).toBe(await expectedCode());
-	});
-
-	it("the published Lab page is the same page", async () => {
-		expect(await embeddedCode(PUBLIC_PAGE)).toBe(await expectedCode());
 	});
 
 	it("the embedded copy answers like the shipped function", async () => {

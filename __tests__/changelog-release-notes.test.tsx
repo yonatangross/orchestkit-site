@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { CHANGELOG_ENTRIES } from "@/lib/generated/changelog-data";
 import { groupByImpact } from "@/lib/changelog-format";
 
-const NOTES_DIR = join(__dirname, "..", "..", "..", "release-notes");
+const NOTES_DIR = join(__dirname, "..", "ork-data", "release-notes");
 const entry = (v: string) => {
   const e = CHANGELOG_ENTRIES.find((x) => x.version === v);
   if (!e) throw new Error(`no changelog entry ${v}`);
