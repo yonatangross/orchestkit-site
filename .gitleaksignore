@@ -1,0 +1,10 @@
+# Documentation examples in old generated pages, reviewed in orchestkit's .gitleaksignore
+2d840a887c948ecd56e3ae155b06876a5e78c418:content/docs/reference/skills/emulate-seed.mdx:curl-auth-header:1158
+2d840a887c948ecd56e3ae155b06876a5e78c418:content/docs/reference/skills/emulate-seed.mdx:curl-auth-header:1275
+2d840a887c948ecd56e3ae155b06876a5e78c418:content/docs/reference/skills/emulate-seed.mdx:curl-auth-header:1926
+7c3721114bab46828660396d71dafb7f8d6aa00c:content/docs/reference/agents/debug-investigator.mdx:generic-api-key:231
+1d55bc0c41395bad51469365e01f20af13a47905:content/docs/reference/skills/security-patterns.mdx:generic-api-key:2609
+5e842c24ba3fa975c4d7a0330082990a96b310a2:content/docs/reference/skills/audit-full.mdx:generic-api-key:664
+5e842c24ba3fa975c4d7a0330082990a96b310a2:content/docs/reference/skills/agent-orchestration.mdx:generic-api-key:5902
+5e842c24ba3fa975c4d7a0330082990a96b310a2:content/docs/reference/skills/api-design.mdx:generic-api-key:2544
+5e842c24ba3fa975c4d7a0330082990a96b310a2:content/docs/reference/skills/security-patterns.mdx:generic-api-key:2440

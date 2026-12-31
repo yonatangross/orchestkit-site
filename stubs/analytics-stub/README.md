@@ -9,7 +9,7 @@ PRs from other branches).
 `scripts/install-deps.sh` (used by `docs.yml`, Vercel and the
 mdx-compile test) runs `bun install --frozen-lockfile` in the site root. When
 the private GitHub Packages registry answers 401, it rewrites the
-`@yonatan-hq/analytics` dependency to `file:../stubs/analytics-stub`, installs
+`@yonatan-hq/analytics` dependency to `file:./stubs/analytics-stub`, installs
 against this local copy, and restores `package.json` and `bun.lock` on exit.
 GitHub Actions, Vercel preview and development builds, and local installs with
 `ORK_DOCS_LOCAL=1` may use the stub. Vercel production and any build that does
