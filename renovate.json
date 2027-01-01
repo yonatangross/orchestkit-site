@@ -1,0 +1,85 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    ":separateMajorReleases",
+    ":timezone(Asia/Jerusalem)"
+  ],
+  "enabledManagers": [
+    "bun"
+  ],
+  "constraints": {
+    "bun": "1.4.5"
+  },
+  "schedule": [
+    "before 9am on monday"
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "labels": [
+    "dependencies"
+  ],
+  "commitMessagePrefix": "chore(deps):",
+  "rangeStrategy": "bump",
+  "automerge": false,
+  "platformAutomerge": false,
+  "internalChecksFilter": "strict",
+  "minimumReleaseAge": "14 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "security"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "vitest and its coverage provider move together, majors too (#3976).",
+      "matchManagers": [
+        "bun"
+      ],
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/**"
+      ],
+      "groupName": "vitest",
+      "separateMajorMinor": false
+    },
+    {
+      "description": "minor and patch updates of everything except vitest arrive as one weekly pull request.",
+      "matchManagers": [
+        "bun"
+      ],
+      "matchPackageNames": [
+        "!vitest",
+        "!@vitest/**"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "minor and patch"
+    },
+    {
+      "description": "@yonatan-hq/* lives on a private GitHub Packages registry that a Renovate run here has no token for, so a lookup can only fail. Updated by hand. The Dependabot entry had no registry credentials for it either.",
+      "matchManagers": [
+        "bun"
+      ],
+      "matchPackageNames": [
+        "@yonatan-hq/**"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Renovate cannot write bun.lock here, so every update says the lock is still owed.",
+      "matchManagers": [
+        "bun"
+      ],
+      "prBodyNotes": [
+        "**Lockfile owed.** Renovate cannot write `bun.lock`: it has no token for the private `@yonatan-hq` registry. Before merging, run `bun install` with the registry token on this branch and push `bun.lock`. `__tests__/bun-lock.test.ts` fails while the two files disagree."
+      ]
+    }
+  ]
+}
